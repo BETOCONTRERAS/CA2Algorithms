@@ -4,10 +4,22 @@
  */
 package model;
 
+import java.util.Objects;
 /**
  *
  * @author jaccc
  */
 public class Person {
+    
+    private final String name;
+    private final String managerType;
+    private final String department;
+
+    public Person(String name, String managerType, String department) {
+        this.name = requireText(name, "name");
+        this.managerType = requireText(managerType, "manager type");
+        this.department = requireText(department, "department");
+    }
+    
     
 }
