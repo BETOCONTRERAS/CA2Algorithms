@@ -80,7 +80,7 @@ public class PersonsBinaryTree {
         return result;
     }
 
-    //it will be measured height depending hown many levels it has
+    //measured height depending hown many levels it has
     public int height() { 
         return levels().size(); 
     }
