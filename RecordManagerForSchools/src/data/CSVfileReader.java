@@ -51,29 +51,30 @@ public class CSVfileReader {
             if (line.isBlank()) 
                     continue;
 
-            List<String> fields;
+            //splits the row at commas, trims spaces around each value
+            List<String> fields = java.util.Arrays.stream(line.split(",", -1))
+                    .map(String::trim)
+                    .toList();
 
-            try { 
-                fields = parseCsvLine(line); 
-            }
-            catch (IllegalArgumentException e) { //if line doesnt match csv pattern throw error and output the message 
-                throw new IOException("Invalid CSV on line " + (i + 1) + ": " + e.getMessage()); 
-            }
-
-            //first record not valid if
+            //if first name, first field matches name, treat it as the header
             if (firstRecord && fields.size() == 3 && fields.get(0).trim().equalsIgnoreCase("name")) {
+                
                 firstRecord = false;
                 continue;
+                
             }
 
 
-            //fields need to be sizd of 3
+            //field/data row need to be sizd of 3
             if (fields.size() != 3) 
                 throw new IOException("Line " + (i + 1) + " must contain name, manager type, and department.");
 
             //ELSE ADD RECORD TO THE PEOPLE
+            //creates a person
             try { 
+                
                 people.add(new Person(fields.get(0), fields.get(1), fields.get(2))); 
+                
             }
 
             catch (IllegalArgumentException e) { 
@@ -89,7 +90,7 @@ public class CSVfileReader {
     }
 
 
-    //
+    //ADDS A PERSON TO THE END OF THE FILE
     public void append(Path path, Person person) throws IOException {
 
         boolean needsHeader = !Files.exists(path) || Files.size(path) == 0;
@@ -98,44 +99,11 @@ public class CSVfileReader {
 
         if (needsHeader) lines.add("name,manager type,department");
 
-        lines.add(csv(person.getName()) + "," + csv(person.getManagerType()) + "," + csv(person.getDepartment()));
+        lines.add(person.getName() + "," + person.getManagerType() + "," + person.getDepartment());
 
         Files.write(path, lines, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     }
 
-
-    private String csv(String value) { return "\"" + value.replace("\"", "\"\"") + "\""; }
-
-
-    private List<String> parseCsvLine(String line) {
-
-        List<String> fields = new ArrayList<>();
-
-        StringBuilder field = new StringBuilder();
-
-        boolean quoted = false;
-
-        for (int i = 0; i < line.length(); i++) {
-
-            char c = line.charAt(i);
-            if (quoted && c == '"' && i + 1 < line.length() && line.charAt(i + 1) == '"') {
-                field.append('"'); i++;
-            } 
-            else if (c == '"') {
-                quoted = !quoted;
-            } 
-            else if (c == ',' && !quoted) {
-                fields.add(field.toString().trim()); field.setLength(0);
-            } 
-            else field.append(c);
-        }
-
-        if (quoted) 
-            throw new IllegalArgumentException("unclosed quote");
-        
-        fields.add(field.toString().trim());
-        
-        return fields;
-    }
+    
 }
 
