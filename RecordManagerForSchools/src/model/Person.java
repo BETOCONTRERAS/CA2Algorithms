@@ -11,15 +11,33 @@ import java.util.Objects;
  */
 public class Person {
     
+    //attributes
     private final String name;
     private final String managerType;
     private final String department;
 
+    //constructor
     public Person(String name, String managerType, String department) {
         this.name = requireText(name, "name");
         this.managerType = requireText(managerType, "manager type");
         this.department = requireText(department, "department");
     }
+    
+    //getters
+
+    public String getName() {
+        return name;
+    }
+
+    public String getManagerType() {
+        return managerType;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+    
+    
     
     
 }
