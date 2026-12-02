@@ -4,10 +4,15 @@
  */
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author jaccc
  */
 public class RecordManager {
     
+    //will manage all the a arraylist of people
+     private List<Person> people;
 }
