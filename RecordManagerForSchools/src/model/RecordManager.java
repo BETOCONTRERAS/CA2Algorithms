@@ -42,7 +42,21 @@ public class RecordManager {
     }
     
     
+    //recursive method to display the sorted names
+    
+    public List<Person> firstTwentySortedNames() {
+        
+        List<Person> sorted = new ArrayList<>(people);
+        
+        quickSortByName(sorted, 0, sorted.size() - 1);
+        //returns a immutable copy starting from index zero until the size of the records is finished or until 20 records
+        
+        return List.copyOf(sorted.subList(0, Math.min(20, sorted.size())));
+        
+    }   
+    
 
+    //quick sort method
 private void quickSortByName(List<Person> records, int low, int high) {
     int left = low;
     int right = high;
@@ -66,16 +80,46 @@ private void quickSortByName(List<Person> records, int low, int high) {
 }
 
 
-    //breadth first search method 
-    public List<Person> searchByName(String name) {
-        String query = name.trim();
-        List<Person> matches = new ArrayList<>();
-        for (List<Person> level : buildTree().levels()) {
-            for (Person person : level) {
-                if (person.getName().equalsIgnoreCase(query)) matches.add(person);
+    //breadth first search method, checks by levels
+      public List<Person> searchByName(String name) {
+    String query = name.trim();
+    List<Person> matches = new ArrayList<>();
+
+    for (List<Person> level : buildTree().levels()) {
+        for (Person person : level) {
+            if (person.getName().equalsIgnoreCase(query)) {
+                matches.add(person);
             }
         }
-        return List.copyOf(matches);
     }
+
+    return List.copyOf(matches);
+    }
+      
+      
+      //manager type is checked here, sorry ai helped me here :(
+      
+    public Optional<String> add(Person person) {
+        if (!containsIgnoreCase(validManagerTypes(), person.getManagerType()))
+            return Optional.of("Unknown manager type. Allowed values: " + String.join(", ", validManagerTypes()));
+        if (!containsIgnoreCase(validDepartments(), person.getDepartment()))
+            return Optional.of("Unknown department. Allowed values: " + String.join(", ", validDepartments()));
+        people.add(person);
+        return Optional.empty();
+    }
+
+    
+    private boolean containsIgnoreCase(List<String> values, String target) {
+        return values.stream().anyMatch(value -> value.equalsIgnoreCase(target));
+    }
+
+    
+    //declaring binary tree
+    public PersonsBinaryTree buildTree() {
+        PersonsBinaryTree tree = new PersonsBinaryTree();
+        for (Person person : people) tree.insert(person);
+        return tree;
+    }
+    
     
 }
