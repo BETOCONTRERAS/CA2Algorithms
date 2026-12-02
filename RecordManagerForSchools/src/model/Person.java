@@ -38,16 +38,22 @@ public class Person {
     }
     
     
+    
+    //method that carries label and value
     private static String requireText(String value, String label) {
         if (value == null || value.isBlank()) throw new IllegalArgumentException(label + " cannot be empty");
         return value.trim();
     }
 
+    
+    //we have overriden tostring to display a person like it follows
     @Override 
     public String toString() {
         return name + " | Manager type: " + managerType + " | Department: " + department;
     }
 
+    
+    
     @Override 
     public boolean equals(Object other) {
         if (!(other instanceof Person)) return false;
