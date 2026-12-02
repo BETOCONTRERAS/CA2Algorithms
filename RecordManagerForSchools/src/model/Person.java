@@ -42,6 +42,7 @@ public class Person {
     //method that carries label and value
     private static String requireText(String value, String label) {
         if (value == null || value.isBlank()) throw new IllegalArgumentException(label + " cannot be empty");
+        
         return value.trim();
     }
 
