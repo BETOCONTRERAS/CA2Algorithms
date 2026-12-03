@@ -4,10 +4,20 @@
  */
 package controller;
 
+import data.CSVfileReader;
+import view.ViewConsole;
 /**
  *
  * @author jaccc
  */
 public class RecordController {
+    
+    //declaring our csvfile reader, and console view
+    private final CSVfileReader repository = new CSVfileReader();
+    private final ViewConsole view = new ViewConsole();
+    
+    //running the program
+    
+    
     
 }
